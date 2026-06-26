@@ -6,6 +6,11 @@ import { logger } from "../utils/logger";
 dns.setServers(["1.1.1.1", "1.0.0.1"]);
 
 export async function connectDB(): Promise<void> {
+  if (mongoose.connection.readyState === 1) {
+    logger.info("MongoDB already connected (reused)");
+    return;
+  }
+
   const uri =
     process.env.MONGODB_URI || "mongodb://localhost:27017/algovision";
 

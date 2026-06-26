@@ -10,6 +10,10 @@ export async function connectRedis(): Promise<RedisClientType | null> {
     return null;
   }
 
+  if (client?.isOpen) {
+    return client;
+  }
+
   try {
     client = createClient({ url });
     client.on('error', (err) => logger.error('Redis error', { err }));
