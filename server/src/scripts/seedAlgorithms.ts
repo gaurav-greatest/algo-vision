@@ -20,7 +20,12 @@ const algorithms = [
     advantages: ['Simple to implement', 'In-place sorting', 'Stable'],
     disadvantages: ['Very slow for large inputs', 'Many redundant comparisons'],
     useCases: ['Educational purposes', 'Small datasets', 'Nearly sorted data (optimized variant)'],
-    interviewNotes: ['Often asked as warm-up', 'Know how to optimize with early exit flag'],
+    interviewNotes: [
+      'Often asked as a warm-up question to test fundamental sorting knowledge.',
+      'Optimization tip: Introduce a boolean swapped flag to exit early if no swaps occur in a pass, bringing best-case complexity to O(n).',
+      'Stability: Stable because equal elements are never swapped.',
+      'Memory: Operates entirely in-place with O(1) auxiliary space.'
+    ],
     defaultInput: [64, 34, 25, 12, 22, 11, 90],
   },
   {
@@ -40,7 +45,12 @@ const algorithms = [
     advantages: ['Minimal swaps', 'In-place', 'Simple'],
     disadvantages: ['Quadratic time always', 'Not stable by default'],
     useCases: ['When memory writes are expensive'],
-    interviewNotes: ['Compare swap count vs insertion sort'],
+    interviewNotes: [
+      'Key property: Performs at most O(n) swaps, making it ideal when write memory operations are expensive.',
+      'Always O(n²) comparisons, even if the array is already sorted.',
+      'Stability: Default implementation is unstable due to long-distance swaps.',
+      'Common interview question: Compare swap counts between Selection Sort and Insertion Sort.'
+    ],
     defaultInput: [29, 10, 14, 37, 13],
   },
   {
@@ -61,7 +71,12 @@ const algorithms = [
     advantages: ['Efficient for small/nearly sorted data', 'Stable', 'Online algorithm'],
     disadvantages: ['Poor on large random inputs'],
     useCases: ['Hybrid sort sub-routine (Tim Sort)', 'Small arrays'],
-    interviewNotes: ['Used in practice inside quicksort for small subarrays'],
+    interviewNotes: [
+      'Real-world usage: Used as the base-case sorter in hybrid algorithms like Timsort and IntroSort for subarrays of size <= 10-20.',
+      'Online sorting property: Can sort a stream of data as it receives elements one by one.',
+      'Adaptive nature: Runs in linear O(n) time when input is already or almost sorted.',
+      'Number of shifts equals the number of inversions in the original array.'
+    ],
     defaultInput: [5, 2, 4, 6, 1, 3],
   },
   {
@@ -81,7 +96,12 @@ const algorithms = [
     advantages: ['Stable', 'Predictable performance', 'Good for linked lists'],
     disadvantages: ['Extra space required', 'Not in-place'],
     useCases: ['External sorting', 'Large datasets', 'Stable sort requirement'],
-    interviewNotes: ['Know merge step implementation', 'Compare with quicksort'],
+    interviewNotes: [
+      'Guaranteed O(n log n) performance regardless of input distribution.',
+      'Space complexity tradeoff: Requires O(n) auxiliary memory for array merging.',
+      'Linked lists advantage: Can sort singly linked lists in O(1) extra space without array allocation.',
+      'Divide and conquer paradigm example frequently requested in technical interviews.'
+    ],
     defaultInput: [38, 27, 43, 3, 9, 82, 10],
   },
   {
@@ -100,7 +120,12 @@ const algorithms = [
     advantages: ['Fast in practice', 'In-place', 'Cache friendly'],
     disadvantages: ['Worst case quadratic', 'Not stable'],
     useCases: ['General-purpose sorting', 'Standard library implementations'],
-    interviewNotes: ['Pivot selection strategies', '3-way partition for duplicates'],
+    interviewNotes: [
+      'Practical performance: Fastest general-purpose internal sorting algorithm in practice due to excellent cache locality.',
+      'Pivot strategies: Randomized pivot or median-of-three prevents O(n²) worst-case on sorted arrays.',
+      'Partition schemes: Lomuto partition (easier to implement) vs Hoare partition (fewer swaps).',
+      '3-Way Partitioning (Dutch National Flag) is used to handle arrays with many duplicate elements.'
+    ],
     defaultInput: [10, 7, 8, 9, 1, 5],
   },
   {
@@ -118,7 +143,12 @@ for i = n-1 down to 1
     advantages: ['Guaranteed O(n log n)', 'In-place'],
     disadvantages: ['Not stable', 'Slower than quicksort in practice'],
     useCases: ['Priority queue operations', 'When worst-case matters'],
-    interviewNotes: ['Relate to heap data structure', 'Know heapify complexity'],
+    interviewNotes: [
+      'Combines guaranteed O(n log n) time with O(1) in-place auxiliary space.',
+      'Heap construction: Building a max-heap takes linear O(n) time, not O(n log n).',
+      'Cache efficiency: Poor cache locality compared to Quick Sort because child elements are stored at 2i+1 indices.',
+      'Foundation for implementation of Priority Queues and Event Schedulers.'
+    ],
     defaultInput: [12, 11, 13, 5, 6, 7],
   },
   {
@@ -140,7 +170,12 @@ while queue not empty
     advantages: ['Finds shortest path in unweighted graphs', 'Simple'],
     disadvantages: ['High memory for wide graphs'],
     useCases: ['Social networks', 'GPS routing', 'Web crawlers'],
-    interviewNotes: ['BFS vs DFS tradeoffs', 'When to use each'],
+    interviewNotes: [
+      'Optimal for shortest path on unweighted graphs (fewest edges path).',
+      'Data structure pairing: Uses FIFO Queue. Remember to mark nodes visited when enqueuing, not dequeuing, to prevent duplicate entries.',
+      'Level-order traversal: Can process tree nodes by level by tracking queue length at start of each iteration.',
+      'Bipartite checking: Frequently tested for 2-coloring graphs.'
+    ],
     defaultInput: { nodes: ['A', 'B', 'C', 'D'], edges: [{ from: 'A', to: 'B' }, { from: 'A', to: 'C' }, { from: 'B', to: 'D' }], start: 'A' },
   },
   {
@@ -159,7 +194,12 @@ while queue not empty
     advantages: ['Low memory for deep narrow graphs', 'Detects cycles'],
     disadvantages: ['May not find shortest path'],
     useCases: ['Topological sort', 'Maze solving', 'Connected components'],
-    interviewNotes: ['Iterative vs recursive DFS'],
+    interviewNotes: [
+      'Fundamental algorithm for cycle detection, topological sorting (Kahn / Post-order DFS), and strongly connected components (Kosaraju / Tarjan).',
+      'Implementation choice: Recursive (uses system call stack) vs Iterative (explicit LIFO Stack).',
+      'Backtracking applications: Forms the basis for N-Queens, Sudoku solving, and pathfinding puzzles.',
+      'Tree traversals (Pre-order, In-order, Post-order) are all specific manifestations of DFS.'
+    ],
     defaultInput: { nodes: ['A', 'B', 'C', 'D'], edges: [{ from: 'A', to: 'B' }, { from: 'A', to: 'C' }, { from: 'B', to: 'D' }], start: 'A' },
   },
   {
@@ -178,7 +218,12 @@ while queue not empty
     advantages: ['Efficient search/insert when balanced', 'Ordered traversal'],
     disadvantages: ['Degenerates to linked list if unbalanced'],
     useCases: ['Dynamic ordered sets', 'Database indexes'],
-    interviewNotes: ['Know deletion cases', 'Compare with AVL/Red-Black'],
+    interviewNotes: [
+      'In-order traversal property: An in-order traversal of a BST always yields keys in strictly sorted order.',
+      'Deletion edge cases: Node with 0 children (leaf), 1 child, or 2 children (replace with in-order successor/predecessor).',
+      'Unbalanced worst case: Degenerates into a skewed linked list with O(n) operations when sorted data is inserted sequentially.',
+      'Self-balancing trees: AVL trees and Red-Black trees guarantee O(log n) performance by enforcing structural invariants.'
+    ],
     defaultInput: { values: [8, 3, 10, 1, 6, 14, 4, 7, 13] },
   },
 ];

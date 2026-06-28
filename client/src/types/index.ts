@@ -77,3 +77,10 @@ export interface SharedPost {
   userId: { name: string; avatar?: string };
   createdAt: string;
 }
+
+export interface UserNote {
+  _id?: string;
+  algorithmSlug: string;
+  content: string;
+  updatedAt?: string;
+}

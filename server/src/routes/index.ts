@@ -6,6 +6,7 @@ import progressRoutes from './progress.routes';
 import communityRoutes from './community.routes';
 import playgroundRoutes from './playground.routes';
 import adminRoutes from './admin.routes';
+import noteRoutes from './note.routes';
 
 const router = Router();
 
@@ -13,6 +14,7 @@ router.use('/auth', authRoutes);
 router.use('/algorithms', algorithmRoutes);
 router.use('/visualizations', visualizationRoutes);
 router.use('/progress', progressRoutes);
+router.use('/notes', noteRoutes);
 router.use('/posts', communityRoutes);
 router.use('/playground', playgroundRoutes);
 router.use('/admin', adminRoutes);

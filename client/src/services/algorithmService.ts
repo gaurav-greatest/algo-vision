@@ -42,3 +42,8 @@ export const adminApi = {
   posts: () => api.get('/admin/posts'),
   moderatePost: (id: string, isHidden: boolean) => api.patch(`/admin/posts/${id}`, { isHidden }),
 };
+
+export const noteApi = {
+  get: (slug: string) => api.get<ApiResponse<{ algorithmSlug: string; content: string }>>(`/notes/${slug}`),
+  save: (slug: string, content: string) => api.put<ApiResponse<{ algorithmSlug: string; content: string }>>(`/notes/${slug}`, { content }),
+};
